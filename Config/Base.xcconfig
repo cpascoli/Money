@@ -1,0 +1,2 @@
+// Your own team ID goes in Personal/Signing.xcconfig as: DEVELOPMENT_TEAM = XXXXXXXXXX
+#include? "../Personal/Signing.xcconfig"

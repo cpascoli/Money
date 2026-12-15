@@ -1,0 +1,61 @@
+name: Money
+options:
+  bundleIdPrefix: dev.moneytracker
+  deploymentTarget:
+    iOS: "18.0"
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  MoneyCore:
+    path: MoneyCore
+targets:
+  Money:
+    type: application
+    platform: iOS
+    sources:
+      - Money
+      # Your own rules; not in git. The app builds without them.
+      - path: Personal
+        optional: true
+        excludes: ["*.xcconfig"]
+    dependencies:
+      - package: MoneyCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.moneytracker.money
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Money
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "0.1"
+        CURRENT_PROJECT_VERSION: "1"
+  DemoTour:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [DemoTour]
+    dependencies:
+      - target: Money
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.moneytracker.money.demotour
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Money:
+    build:
+      targets:
+        Money: all
+  DemoTour:
+    build:
+      targets:
+        Money: all
+        DemoTour: [test]
+    test:
+      targets: [DemoTour]

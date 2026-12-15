@@ -1,0 +1,13 @@
+{
+  "defaults": { "baselineIncome": 3000, "goalTarget": 20000, "goalDayRate": 300, "goalBudget": 2000 },
+  "first": [
+    { "category": "family", "region": "uk", "keywords": ["TRANSFER TO JANE EXAMPLE"] },
+    { "category": "income", "region": "uk", "keywords": ["RECEIVED FROM ACME LTD"] }
+  ],
+  "last": [
+    { "category": "eatingOut", "keywords": ["THE CORNER PLACE"] }
+  ],
+  "payments": [
+    { "date": "2026-01-15", "amount": -500, "source": "barclays", "category": "renovation", "region": "uk" }
+  ]
+}
